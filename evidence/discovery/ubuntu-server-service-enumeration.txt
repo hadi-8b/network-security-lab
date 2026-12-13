@@ -1,0 +1,40 @@
+
+PROJECT: Enterprise Network Security Assessment
+
+ASSESSMENT PHASE: Infrastructure & Attack Surface Assessment
+
+TARGET: LAB-SRV-01 (Ubuntu Server)
+TARGET IP: 172.16.80.131
+
+SOURCE: Kali Linux
+
+TOOL: Nmap 7.991
+
+ASSESSMENT DATE: 2026-11-29
+
+COMMAND:
+nmap -n -Pn -sS -sV --version-light -p22,443,2096 172.16.80.131
+
+RESULT:
+
+Host: Up
+
+PORT     STATE  SERVICE  VERSION
+22/tcp   open   ssh      OpenSSH 10.2p1 Ubuntu 2ubuntu3.8
+443/tcp  open   ssl/http Cloudflare http proxy
+2096/tcp open   http     Golang net/http server
+
+SUMMARY:
+
+- 3 open TCP services identified.
+- SSH service version fingerprint obtained.
+- HTTPS-related service fingerprint identified on port 443.
+- Go net/http fingerprint identified on port 2096.
+
+NOTES:
+
+- Results represent Nmap service fingerprints.
+- Fingerprints do not independently confirm vulnerabilities.
+- Private lab IP is retained for reproducibility.
+- MAC address omitted.
+- Original scan files are preserved on the Kali VM.
